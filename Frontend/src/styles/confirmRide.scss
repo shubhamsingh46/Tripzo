@@ -1,0 +1,237 @@
+.confirm-ride {
+  width: 100%;
+  padding: 4px 0 12px;
+
+  .cr-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    .cr-back {
+      background: #f2f2f2;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+
+    .cr-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: whitesmoke;
+
+      span {
+        color: whitesmoke;
+      }
+    }
+  }
+
+  // ── Vehicle & driver card ──
+  .cr-vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    .cr-vehicle-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .cr-vehicle-info {
+      flex: 1;
+      min-width: 0;
+
+      h5 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: whitesmoke;
+      }
+
+      .cr-driver-name {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: #a9bbd0;
+      }
+
+      .cr-driver-rating {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #f5c518;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        ion-icon {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .cr-vehicle-number {
+      font-size: 13px;
+      font-weight: 600;
+      color: whitesmoke;
+      background: #1e3a5f;
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+  }
+
+  // ── Location card ──
+  .cr-location-card {
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    .cr-location-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+
+      .cr-icon {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &--driver {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: #1e3a5f;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          ion-icon {
+            font-size: 16px;
+            color: #00c6ff;
+          }
+        }
+
+        &--pickup { background: #2d7dd2; }
+        &--dest   { background: #00c6ff; }
+      }
+
+      .cr-location-text {
+        h6 {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 600;
+          color: #a9bbd0;
+        }
+
+        p {
+          margin: 2px 0 0;
+          font-size: 13px;
+          color: whitesmoke;
+        }
+      }
+    }
+
+    .cr-location-divider {
+      height: 1px;
+      background: #1e3a5f;
+      margin: 6px 0 6px 14px;
+    }
+  }
+
+  // ── Payment card ──
+  .cr-payment-card {
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 16px;
+
+    .cr-payment-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #a9bbd0;
+    }
+
+    .cr-payment-options {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cr-payment-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #1e3a5f;
+      background: transparent;
+      color: whitesmoke;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+
+      &--active {
+        background: linear-gradient(90deg, #2d7dd2, #00c6ff);
+        border-color: transparent;
+      }
+    }
+
+    .cr-payment-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #1e3a5f;
+
+      span {
+        font-size: 14px;
+        color: #a9bbd0;
+      }
+
+      .cr-payment-amount {
+        font-size: 18px;
+        font-weight: 700;
+        color: whitesmoke;
+      }
+    }
+  }
+
+  .cr-confirm-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #2d7dd2, #00c6ff);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.12s ease;
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

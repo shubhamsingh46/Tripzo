@@ -1,0 +1,151 @@
+.looking-for-driver {
+  width: 100%;
+  padding: 20px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  // ── Pulsing animation ──
+  .lfd-animation {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+
+    .lfd-pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(45, 125, 210, 0.25);
+      animation: lfd-pulse 1.8s ease-out infinite;
+
+      &--delay {
+        animation-delay: 0.9s;
+      }
+    }
+
+    .lfd-vehicle-img {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      z-index: 2;
+    }
+  }
+
+  @keyframes lfd-pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  .lfd-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: whitesmoke;
+    min-width: 220px; // prevents layout shift as dots animate
+  }
+
+  .lfd-subtitle {
+    margin: 4px 0 20px;
+    font-size: 13px;
+    color: #7a8fa6;
+  }
+
+  // ── Trip summary card ──
+  .lfd-trip-card {
+    width: 100%;
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+
+    .lfd-trip-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+
+      .lfd-icon {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &--pickup { background: #2d7dd2; }
+        &--dest   { background: #00c6ff; }
+      }
+
+      .lfd-trip-text {
+        h6 {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 600;
+          color: #a9bbd0;
+        }
+
+        p {
+          margin: 2px 0 0;
+          font-size: 13px;
+          color: whitesmoke;
+        }
+      }
+    }
+
+    .lfd-trip-divider {
+      height: 1px;
+      background: #1e3a5f;
+      margin: 6px 0 6px 14px;
+    }
+  }
+
+  // ── Vehicle + price summary ──
+  .lfd-vehicle-summary {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 20px;
+
+    span {
+      font-size: 14px;
+      font-weight: 600;
+      color: whitesmoke;
+    }
+
+    .lfd-vehicle-price {
+      font-weight: 700;
+    }
+  }
+
+  .lfd-cancel-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #3a2020;
+    border-radius: 50px;
+    background: transparent;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 92, 92, 0.08);
+    }
+  }
+}

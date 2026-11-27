@@ -1,0 +1,7 @@
+# All content is not push in the github...
+
+# Envirnoment Variables
+.env
+
+# Node modules
+node_modules/

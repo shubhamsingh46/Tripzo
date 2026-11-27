@@ -1,0 +1,449 @@
+// ─────────────────────────────────────────────
+//  Login Layout — Enhanced Black Gradient Theme
+//  Structure: body > .container > .container-left + .container-right
+// ─────────────────────────────────────────────
+
+// ── Design Tokens ────────────────────────────
+$indigo:        #4f46e5;
+$indigo-lt:     #818cf8;
+$blue:          #3b82f6;
+$blue-lt:       #60a5fa;
+$violet:        #7c3aed;
+$cyan:          #06b6d4;
+$text-1:        #f1f5f9;
+$text-2:        #94a3b8;
+$text-3:        #475569;
+$border:        rgba(255, 255, 255, 0.08);
+$border-top:    rgba(255, 255, 255, 0.14);
+$border-left:   rgba(255, 255, 255, 0.10);
+$surface:       rgba(255, 255, 255, 0.05);
+
+$r-lg:  20px;
+$r-md:  12px;
+$r-sm:  8px;
+
+$bp-mobile:     800px;
+$bp-tablet-min: 769px;
+$bp-tablet-max: 1024px;
+
+// ── Mixins ───────────────────────────────────
+@mixin glass($blur: 15px, $sat: 1.3) {
+  backdrop-filter: blur($blur) saturate($sat);
+  -webkit-backdrop-filter: blur($blur) saturate($sat);
+}
+
+@mixin transition($props...) {
+  transition-property: $props;
+  transition-duration: 0.18s;
+  transition-timing-function: ease;
+}
+
+// ════════════════════════════════════════════════
+//  BODY — Enhanced multi-layer black gradient
+// ════════════════════════════════════════════════
+body {
+  min-height: 100vh;
+
+  background:
+    // Corner shimmer accents
+    radial-gradient(ellipse 42% 28% at 8%   4%,   rgba(124, 58,  237, 0.16), transparent),
+    radial-gradient(ellipse 35% 22% at 94%  7%,   rgba(6,  182, 212, 0.11), transparent),
+    radial-gradient(ellipse 30% 20% at 5%   96%,  rgba(59, 130, 246, 0.10), transparent),
+    radial-gradient(ellipse 28% 18% at 96%  95%,  rgba(79, 70,  229, 0.12), transparent),
+    // Centre soft breathing glow
+    radial-gradient(ellipse 55% 40% at 50%  50%,  rgba(79, 70,  229, 0.06), transparent),
+    // Original structure — top & bottom-right spots
+    radial-gradient(circle at top,               rgba(99, 102, 241, 0.26), transparent 36%),
+    radial-gradient(circle at bottom right,      rgba(59, 130, 246, 0.20), transparent 30%),
+    radial-gradient(circle at bottom left,       rgba(124, 58, 237, 0.10), transparent 26%),
+    // Deep black base — richly layered
+    linear-gradient(160deg,
+      #010409  0%,
+      #020617  28%,
+      #080d1c  52%,
+      #0f172a  76%,
+      #111827  100%
+    );
+
+  color: $text-1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ── Ambient orb — top-left (indigo/violet blend) ──
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 38% 38%,
+    rgba(124, 58, 237, 0.55),
+    $indigo 45%,
+    transparent 72%
+  );
+  filter: blur(200px);
+  opacity: 0.25;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+// ── Ambient orb — bottom-right (blue/cyan blend) ──
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 62% 62%,
+    rgba(6, 182, 212, 0.40),
+    $blue 48%,
+    transparent 72%
+  );
+  filter: blur(200px);
+  opacity: 0.20;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+// ════════════════════════════════════════════════
+//  CONTAINER — same flex structure
+// ════════════════════════════════════════════════
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+
+  // Mobile
+  @media (max-width: $bp-mobile) {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+
+  // Tablet
+  @media (min-width: $bp-tablet-min) and (max-width: $bp-tablet-max) {
+    gap: 15px;
+  }
+}
+
+// ── Shared panel defaults ────────────────────
+.container-left,
+.container-right {
+  flex: 1;
+  border-radius: $r-lg;
+
+  @media (max-width: $bp-mobile) {
+    width: 100%;
+    min-height: 450px;
+  }
+
+  @media (min-width: $bp-tablet-min) and (max-width: $bp-tablet-max) {
+    min-height: 500px;
+  }
+}
+
+// ════════════════════════════════════════════════
+//  LEFT PANEL — Image with layered overlays
+// ════════════════════════════════════════════════
+.container-left {
+  min-height: 685px;
+  background-image: url('https://i.pinimg.com/736x/08/82/ff/0882ff02ee94a785e75105798c09dd95.jpg');
+  background-size: cover;
+  background-position: center;
+  flex: 7;
+  position: relative;
+  overflow: hidden;
+
+  // Colour-grade + darken overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $r-lg;
+    background:
+      linear-gradient(155deg, rgba(79, 70, 229, 0.18) 0%, transparent 48%),
+      linear-gradient(to top,  rgba(1,  4,  9, 0.68)  0%, transparent 52%),
+      linear-gradient(to right, rgba(1, 4,  9, 0.28)  0%, transparent 42%);
+    z-index: 1;
+  }
+
+  // Rim-light border glow
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $r-lg;
+    border: 1px solid rgba(129, 140, 248, 0.13);
+    box-shadow:
+      inset 0  1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 -1px 0 rgba(0,   0,   0,   0.45),
+      0 0 48px rgba(79, 70, 229, 0.10),
+      0 0 80px rgba(59, 130, 246, 0.06);
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+// ════════════════════════════════════════════════
+//  RIGHT PANEL — Enhanced glassmorphism card
+// ════════════════════════════════════════════════
+.container-right {
+  height: 500px;
+  padding: 2rem;
+  flex: 3;
+  position: relative;
+  overflow: hidden;
+
+  // Layered glass surface
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.08)  0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(79,  70,  229, 0.06) 100%
+    );
+  @include glass(18px, 1.35);
+
+  // Multi-tone border — top/left lighter for light-catch feel
+  border: 1px solid $border;
+  border-top-color:  $border-top;
+  border-left-color: $border-left;
+
+  // Shadow depth stack
+  box-shadow:
+    0 0 0 1px   rgba(79,  70, 229, 0.09),      // outer indigo ring
+    0 4px 16px  rgba(0,   0,  0,   0.35),       // close shadow
+    0 16px 48px rgba(0,   0,  0,   0.50),       // mid depth
+    0 32px 80px rgba(0,   0,  0,   0.30),       // wide bloom
+    inset 0  1px 0 rgba(255, 255, 255, 0.08),   // top inner highlight
+    inset 0 -1px 0 rgba(0,   0,   0,   0.25);   // bottom inner shadow
+
+  // Top-edge shimmer line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(129, 140, 248, 0.55) 35%,
+      rgba(96,  165, 250, 0.45) 65%,
+      transparent
+    );
+  }
+
+  // Soft corner glow — top-left inside
+  &::after {
+    content: '';
+    position: absolute;
+    top:  -80px;
+    left: -80px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle,
+      rgba(129, 140, 248, 0.10),
+      transparent 68%
+    );
+    pointer-events: none;
+    border-radius: 50%;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 1.5rem;
+    height: auto;
+  }
+}
+
+//
+
+// ════════════════════════════════════════════════
+// RIGHT CONTENT SECTIONS — Premium Tripzo UI
+// ════════════════════════════════════════════════
+
+.upper {
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  p {
+    text-align : center;
+    max-width: 420px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: rgba(241,245,249,0.9);
+    background: linear-gradient(
+      90deg,
+      #ffffff,
+      #a5b4fc,
+      #60a5fa
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glowText 4s ease-in-out infinite;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height : 1.2px;
+    width: 100%;
+    margin-top: 18px;
+    border-radius: 20px;
+    background: linear-gradient(
+      90deg,
+      $indigo,
+      $cyan
+    );
+
+    box-shadow:
+      0 0 20px rgba(96,165,250,.7);
+  }
+ }
+
+// Middle main CTA area
+.middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 70%;
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.10),
+      rgba(255,255,255,.03)
+    );
+
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 20px 50px rgba(0,0,0,.35);
+
+  h1 {
+    font-size: clamp(1rem,2vw,1.5rem);
+    margin-bottom: 30px;
+    font-weight: 700;
+    background: linear-gradient(
+      90deg,
+      #fff,
+      #818cf8,
+      #38bdf8
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  button {
+    width: 180px;
+    height: 52px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    background:
+      linear-gradient(
+        135deg,
+        #6366f1,
+        #06b6d4
+      );
+
+    box-shadow: 0 10px 30px rgba(99,102,241,.5);
+    @include transition(all);
+    &:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow:
+        0 18px 45px rgba(6,182,212,.55);
+    }
+  }
+}
+
+// Bottom description
+.lower {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  text-align: center;
+
+  p {
+    font-size: .95rem;
+    line-height: 1.7;
+    color: rgba(148,163,184,.9);
+
+  }
+
+  &::before {
+    content:"";
+    display:block;
+    width:100%;
+    height:1px;
+    margin-bottom:20px;
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(129,140,248,.5),
+        transparent
+      );
+  }
+}
+
+
+// glowing animation
+@keyframes glowText {
+  0%,100% {
+    filter:
+    drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    filter:
+    drop-shadow(0 0 18px rgba(129,140,248,.35));
+  }
+}
+
+// mobile adjustment
+@media(max-width:$bp-mobile){
+  .middle {
+    position:relative;
+    top:auto;
+    left:auto;
+    transform:none;
+    width:100%;
+    margin:40px 0;
+  }
+
+
+  .lower,
+  .upper {
+    position:relative;
+    left:auto;
+    bottom:auto;
+    transform:none;
+    width:100%;
+    text-align:center;
+  }
+
+}
+

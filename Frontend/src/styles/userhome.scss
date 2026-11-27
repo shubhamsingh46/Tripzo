@@ -1,0 +1,275 @@
+// ── Tokens ─────────────────────────────────────────────────────────────────
+$bg-panel:      #0d1b2e;
+$bg-input:      #0f2035;
+$text-primary:  #ffffff;
+$text-muted:    #7a8fa6;
+$text-sub:      #4a6080;
+$accent:        #2d7dd2;
+$accent-dark:   #00c6ff;
+$dot-pickup:    #2d7dd2;
+$dot-dest:      #00c6ff;
+$radius-panel:  24px;
+$radius-input:  12px;
+$transition:    0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+// ── Root ────────────────────────────────────────────────────────────────────
+.userhome {
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #020c1b;
+}
+
+// ── Map ─────────────────────────────────────────────────────────────────────
+.map-section {
+  position: absolute;
+  inset: 0;
+  transition: opacity $transition, transform $transition;
+  display: flex;
+  align-items: center;
+  padding: 20px 20px 20px 0;
+
+  .map-img {
+    margin-left: 400px;
+    width: calc(100% - 420px);
+    height: calc(100% - 40px);
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+
+    @media (min-width: 1024px) {
+      margin-left: 440px;
+      width: calc(100% - 460px);
+    }
+
+    @media (max-width: 767px) {
+      margin-left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+  }
+}
+
+// hide map only on mobile/tablet when expanded
+@media (max-width: 767px) {
+  .userhome.expanded .map-section {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+  }
+}
+
+// ── Logo overlay ─────────────────────────────────────────────────────────────
+.logo-overlay {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  pointer-events: none;
+
+  img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.40));
+  }
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+// ── Trip panel — MOBILE ──────────────────────────────────────────────────────
+.trip-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  background: $bg-panel;
+  border-radius: $radius-panel $radius-panel 0 0;
+  padding: 14px 22px 28px;
+  box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.4);
+  transition: height $transition;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto; // was missing — expanded content (suggestions) can exceed the box
+
+  &--expanded {
+    height: calc(100dvh - 68px);
+  }
+
+  .quick-picks { display: none; }
+  .trip-subtitle { display: none; }
+}
+
+// ── Trip panel — DESKTOP ─────────────────────────────────────────────────────
+@media (min-width: 768px) {
+  .trip-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    width: 380px;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: 4px 0 40px rgba(0, 0, 0, 0.4);
+    padding: 0;
+    gap: 0;
+    transition: none;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    &--expanded {
+      height: 100dvh;
+    }
+
+    .trip-handle { display: none; }
+    .quick-picks { display: flex; flex-direction: column; }
+    .trip-subtitle { display: block; }
+  }
+}
+
+@media (min-width: 1024px) {
+  .trip-panel {
+    width: 420px;
+  }
+}
+
+// ── Drag handle (mobile only) ────────────────────────────────────────────────
+.trip-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e3a5f;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+// ── Panel header ─────────────────────────────────────────────────────────────
+.panel-header {
+  @media (min-width: 768px) {
+    padding: 32px 28px 0;
+    border-bottom: 1px solid #0f2035;
+    padding-bottom: 20px;
+    flex-shrink: 0;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 48px;
+      background: url('../../assests/Tripzo_log.jpg') center/contain no-repeat;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #1e3a5f;
+    }
+  }
+}
+
+.trip-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    font-size: 22px;
+  }
+}
+
+.trip-subtitle {
+  font-size: 13px;
+  color: $text-muted;
+  margin-top: 3px;
+}
+
+// ── Form ─────────────────────────────────────────────────────────────────────
+.trip-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+  flex: 1; // lets location-panel below grow to fill remaining space when expanded
+  min-height: 0; // needed alongside flex:1 + overflow children in a column flexbox
+
+  @media (min-width: 768px) {
+    padding: 20px 28px 0;
+  }
+}
+
+// ── Inputs card (grouped) ────────────────────────────────────────────────────
+.inputs-card {
+  background: $bg-input;
+  border-radius: $radius-input;
+  overflow: hidden;
+  border: 1.5px solid #1e3a5f;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+
+  &:focus-within {
+    border-color: rgba(45, 125, 210, 0.5);
+    box-shadow: 0 0 0 3px rgba(45, 125, 210, 0.12);
+  }
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: transparent;
+
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: $text-primary;
+    outline: none;
+
+    &::placeholder { color: $text-sub; }
+  }
+}
+
+// ── Dots ─────────────────────────────────────────────────────────────────────
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--pickup { background: $dot-pickup; }
+  &--dest   { background: $dot-dest; }
+}
+
+// ── Divider between inputs ───────────────────────────────────────────────────
+.input-divider {
+  padding-left: 38px;
+  .divider-line {
+    display: block;
+    height: 1px;
+    background: #1e3a5f;
+  }
+}
+
+// ── Location suggestions panel ───────────────────────────────────────────────
+.location-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 4px 0;
+  border-radius: $radius-input;
+}

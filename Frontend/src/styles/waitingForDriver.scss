@@ -1,0 +1,262 @@
+.waiting-for-driver {
+  width: 100%;
+  padding: 4px 0 12px;
+
+  // ── ETA banner ──
+  .wfd-eta-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(45, 125, 210, 0.12);
+    border: 1px solid rgba(45, 125, 210, 0.3);
+    border-radius: 10px;
+    font-size: 13px;
+    color: whitesmoke;
+    margin-bottom: 14px;
+
+    strong {
+      color: #00c6ff;
+    }
+
+    .wfd-eta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00c6ff;
+      flex-shrink: 0;
+      animation: wfd-blink 1.2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes wfd-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  // ── Driver profile card ──
+  .wfd-driver-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    .wfd-driver-photo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid #1e3a5f;
+    }
+
+    .wfd-driver-info {
+      flex: 1;
+      min-width: 0;
+
+      h5 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: whitesmoke;
+      }
+
+      .wfd-driver-rating {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #f5c518;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        ion-icon {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .wfd-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+
+      .wfd-action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
+        background: #1e3a5f;
+        color: whitesmoke;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s ease;
+
+        ion-icon {
+          font-size: 17px;
+        }
+
+        &:hover {
+          background: #2d7dd2;
+        }
+      }
+    }
+  }
+
+  // ── Vehicle card ──
+  .wfd-vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    .wfd-vehicle-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .wfd-vehicle-info {
+      flex: 1;
+      min-width: 0;
+
+      h6 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: whitesmoke;
+      }
+
+      p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #a9bbd0;
+      }
+    }
+
+    .wfd-vehicle-number {
+      font-size: 13px;
+      font-weight: 600;
+      color: whitesmoke;
+      background: #1e3a5f;
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+  }
+
+  // ── OTP card ──
+  .wfd-otp-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 12px;
+
+    .wfd-otp-text {
+      h6 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: whitesmoke;
+      }
+
+      p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #a9bbd0;
+      }
+    }
+
+    .wfd-otp-value {
+      display: flex;
+      gap: 6px;
+
+      .wfd-otp-digit {
+        width: 28px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1e3a5f;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #00c6ff;
+      }
+    }
+  }
+
+  // ── Trip summary card ──
+  .wfd-trip-card {
+    padding: 14px;
+    background: #0f2035;
+    border-radius: 14px;
+    margin-bottom: 16px;
+
+    .wfd-trip-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+
+      .wfd-icon {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &--pickup { background: #2d7dd2; }
+        &--dest   { background: #00c6ff; }
+      }
+
+      .wfd-trip-text {
+        h6 {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 600;
+          color: #a9bbd0;
+        }
+
+        p {
+          margin: 2px 0 0;
+          font-size: 13px;
+          color: whitesmoke;
+        }
+      }
+    }
+
+    .wfd-trip-divider {
+      height: 1px;
+      background: #1e3a5f;
+      margin: 6px 0 6px 14px;
+    }
+  }
+
+  .wfd-cancel-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #3a2020;
+    border-radius: 50px;
+    background: transparent;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 92, 92, 0.08);
+    }
+  }
+}

@@ -1,0 +1,118 @@
+.select-vehicle-panel {
+  width: 100%;
+  padding: 4px 0 12px;
+  
+.svp-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: whitesmoke !important;
+
+  span {
+    color: whitesmoke !important;
+  }
+}
+
+  .svp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .svp-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      background: #f7f7f7;
+    }
+
+    &--active {
+      background: #f2f2f2;
+      border-color: #111;
+    }
+
+    .svp-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .svp-info {
+      flex: 1;
+      min-width: 0;
+
+      .svp-info-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        h5 {
+          margin: 0;
+          font-size: 15px;
+          font-weight: 700;
+          color: #111;
+        }
+
+        .svp-seats {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          font-size: 12px;
+          color: #555;
+
+          ion-icon {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .svp-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #777;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .svp-eta {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #555;
+      }
+    }
+
+    .svp-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      flex-shrink: 0;
+    }
+  }
+
+  .svp-confirm-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}

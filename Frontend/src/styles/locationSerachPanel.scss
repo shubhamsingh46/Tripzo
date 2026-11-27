@@ -1,0 +1,54 @@
+.location-search-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 0;
+
+  .location-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: #f2f2f2;
+    }
+
+    .location-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #eee;
+      flex-shrink: 0;
+
+      ion-icon {
+        font-size: 18px;
+        color: #333;
+      }
+    }
+
+    .location-text {
+      display: flex;
+      flex-direction: column;
+
+      h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #111;
+      }
+
+      p {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: #777;
+      }
+    }
+  }
+}

@@ -1,0 +1,346 @@
+// ── Tokens ────────────────────────────────────────────────────────────────────
+$bg-page:       #0b1a35;
+$bg-input:      rgba(255, 255, 255, 0.07);
+$border:        rgba(255, 255, 255, 0.10);
+$text-primary:  #ffffff;
+$text-muted:    rgba(255, 255, 255, 0.55);
+$text-sub:      rgba(255, 255, 255, 0.30);
+$accent-from:   #3b82f6;
+$accent-to:     #06b6d4;
+$accent-shadow: rgba(59, 130, 246, 0.40);
+$radius-btn:    50px;
+$radius-input:  10px;
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+// ── Page ──────────────────────────────────────────────────────────────────────
+.register-page {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  background: $bg-page;
+}
+
+// ── LEFT — image / decorative panel ──────────────────────────────────────────
+.register-left {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: linear-gradient(135deg, #091428 0%, #0d2555 55%, #0b1a35 100%);
+  border-right: 1px solid $border;
+  padding: 48px 40px;
+
+  @media (max-width: 860px) { display: none; }
+  
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+// ── RIGHT — form panel ────────────────────────────────────────────────────────
+.register-right {
+  width: 480px;
+  min-width: 480px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 20, 50, 0.70);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 40px 0;
+
+  @media (max-width: 860px) {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+// ── Card ──────────────────────────────────────────────────────────────────────
+.register-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 40px 40px 36px;
+
+  @media (max-width: 500px) {
+    padding: 32px 22px 28px;
+  }
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.register-header {
+  text-align: left;
+  margin-bottom: 26px;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    margin-top: 16px;
+    background: linear-gradient(90deg, $accent-from, $accent-to, transparent);
+    opacity: 0.50;
+  }
+
+  .register-greeting {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $text-muted;
+    margin-bottom: 5px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+
+    span {
+      background: linear-gradient(90deg, $accent-from, $accent-to);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+
+// ── Form ──────────────────────────────────────────────────────────────────────
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// First + Last name side by side
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: $text-muted;
+    letter-spacing: 0.01em;
+  }
+
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid $border;
+    border-radius: $radius-input;
+    background: $bg-input;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: $text-primary;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+
+    &::placeholder { color: $text-sub; }
+
+    &:focus {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    // Remove number input spinners
+    &[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    }
+  }
+}
+
+// ── Select (matches input styling) ───────────────────────────────────────────
+.input-select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid $border;
+  border-radius: $radius-input;
+  background: $bg-input;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: $text-primary;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+
+  // Custom chevron
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+
+  option {
+    background: #0d2555;
+    color: $text-primary;
+  }
+
+  &:focus {
+    border-color: rgba(59, 130, 246, 0.55);
+    background-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  }
+}
+
+// ── Vehicle Details section divider ──────────────────────────────────────────
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+
+  span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $text-muted;
+    white-space: nowrap;
+  }
+
+  &::before,&::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+}
+
+// ── Password wrap ─────────────────────────────────────────────────────────────
+.input-password-wrap {
+  position: relative;
+
+  input { padding-right: 58px; }
+
+  .toggle-pass {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: $text-muted;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+    &:hover { color: $accent-to; }
+  }
+}
+
+// ── Register button ───────────────────────────────────────────────────────────
+.btn-register {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  background: linear-gradient(90deg, $accent-from, $accent-to);
+  color: #fff;
+  border: none;
+  border-radius: $radius-btn;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    opacity: 0.88;
+    box-shadow: 0 8px 24px $accent-shadow;
+    transform: translateY(-1px);
+  }
+  &:active { transform: translateY(0); box-shadow: none; }
+}
+
+// ── Divider ───────────────────────────────────────────────────────────────────
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 14px;
+
+  span { font-size: 11.5px; color: $text-muted; white-space: nowrap; }
+
+  &::before,&::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+}
+
+// ── Social buttons ────────────────────────────────────────────────────────────
+.social-row {
+  display: flex;
+  gap: 10px;
+
+  .btn-social {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 10px;
+    border: 1.5px solid $border;
+    border-radius: $radius-input;
+    background: $bg-input;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-primary;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+
+    svg { flex-shrink: 0; }
+
+    &:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.10);
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.15);
+    }
+  }
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.register-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: $text-muted;
+
+  .login-link {
+    background: linear-gradient(90deg, $accent-from, $accent-to);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: opacity 0.15s ease;
+    &:hover { opacity: 0.75; }
+  }
+}
